@@ -1,0 +1,16 @@
+backend/.env
+backend/app/researchpilot.db
+backend/app/chroma/*
+!backend/app/chroma/.gitkeep
+backend/app/storage/papers/*
+!backend/app/storage/papers/.gitkeep
+frontend/.env.local
+frontend/.next/
+frontend/node_modules/
+frontend/npm-cache/
+frontend/*.log
+__pycache__/
+*.pyc
+.venv/
+dist/
+build/

@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: #05080c;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, #05080c 0%, #07111a 48%, #05080c 100%);
+  color: #eff8fb;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.1));
+  opacity: 0.55;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(52, 230, 195, 0.28);
+}
+
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-void;
+}
+
+@layer components {
+  .surface {
+    @apply rounded border border-line/80 bg-panel/80 shadow-soft backdrop-blur;
+  }
+
+  .surface-strong {
+    @apply rounded border border-white/10 bg-panel2/90 shadow-soft backdrop-blur;
+  }
+
+  .primary-button {
+    @apply focus-ring inline-flex items-center justify-center gap-2 rounded bg-accent px-4 py-3 font-semibold text-void shadow-glow transition hover:bg-accent2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .secondary-button {
+    @apply focus-ring inline-flex items-center justify-center gap-2 rounded border border-line/90 bg-white/5 px-3 py-2 text-sm font-medium text-ink transition hover:border-accent/70 hover:bg-white/10;
+  }
+
+  .danger-button {
+    @apply focus-ring inline-flex items-center justify-center gap-2 rounded border border-coral/35 bg-coral/10 px-3 py-2 text-sm font-medium text-coral transition hover:bg-coral/15;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-normal text-accent;
+  }
+
+  .meta-pill {
+    @apply rounded border border-line/80 bg-white/5 px-2.5 py-1 text-xs text-muted;
+  }
+
+  .input-dark {
+    @apply focus-ring rounded border border-line/90 bg-void/50 px-3 py-3 text-sm text-ink placeholder:text-muted/75;
+  }
+}
